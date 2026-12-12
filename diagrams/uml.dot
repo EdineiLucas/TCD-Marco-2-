@@ -1,0 +1,76 @@
+digraph UML {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", pad=0.4, nodesep=0.9, ranksep=1.1,
+         label=<<B>Sistema de Avaliação Atitudinal — Diagrama de Classes</B>>, labelloc=t, fontsize=20];
+  node  [shape=plain, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=12, arrowhead=none, color="#333333"];
+
+  Student [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#FFF7E0">
+    <TR><TD BGCOLOR="#F5C542"><B>Estudante (Student)</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: Identificador<BR/>- nome: Texto<BR/>- matricula: Texto {única}<BR/>- status: SituacaoEstudante<BR/>- criadoEm: DataHora<BR/>- atualizadoEm: DataHora</TD></TR>
+  </TABLE>>];
+
+  ClassGroup [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF4FF">
+    <TR><TD BGCOLOR="#9DB8F0"><B>Turma (ClassGroup)</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: Identificador<BR/>- nome: Texto<BR/>- anoLetivo: Inteiro<BR/>- turno: Turno<BR/>- criadoEm: DataHora<BR/>- atualizadoEm: DataHora</TD></TR>
+  </TABLE>>];
+
+  Teacher [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF4FF">
+    <TR><TD BGCOLOR="#9DB8F0"><B>Professor (Teacher)</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: Identificador<BR/>- nome: Texto<BR/>- email: Texto {único}<BR/>- criadoEm: DataHora<BR/>- atualizadoEm: DataHora</TD></TR>
+  </TABLE>>];
+
+  Category [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF4FF">
+    <TR><TD BGCOLOR="#9DB8F0"><B>CategoriaAtitude (AttitudeCategory)</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: Identificador<BR/>- nome: Texto {único}<BR/>- descricao: Texto<BR/>- criadoEm: DataHora<BR/>- atualizadoEm: DataHora</TD></TR>
+  </TABLE>>];
+
+  Term [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#EEF4FF">
+    <TR><TD BGCOLOR="#9DB8F0"><B>Etapa (Term)</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: Identificador<BR/>- nome: Texto<BR/>- anoLetivo: Inteiro<BR/>- inicio: Data<BR/>- fim: Data<BR/>- criadoEm: DataHora<BR/>- atualizadoEm: DataHora</TD></TR>
+  </TABLE>>];
+
+  Assessment [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#E9F8EE">
+    <TR><TD BGCOLOR="#7FCB98"><B>AvaliacaoAtitudinal (AttitudeAssessment)</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: Identificador<BR/>- dataAvaliacao: Data<BR/>- nota: NotaAtitudinal<BR/>- observacao: Texto [0..1]<BR/>- criadoEm: DataHora<BR/>- atualizadoEm: DataHora</TD></TR>
+  </TABLE>>];
+
+  EnumStatus [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#F6F6F6">
+    <TR><TD><I>«enumeração»</I><BR/><B>SituacaoEstudante</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">ativo (active)<BR/>inativo (inactive)<BR/>transferido (transferred)</TD></TR>
+  </TABLE>>];
+
+  EnumScore [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#F6F6F6">
+    <TR><TD><I>«enumeração»</I><BR/><B>NotaAtitudinal</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">1 — insuficiente<BR/>2 — em desenvolvimento<BR/>3 — regular<BR/>4 — bom<BR/>5 — excelente</TD></TR>
+  </TABLE>>];
+
+  EnumShift [label=<
+  <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#F6F6F6">
+    <TR><TD><I>«enumeração»</I><BR/><B>Turno</B></TD></TR>
+    <TR><TD ALIGN="LEFT" BALIGN="LEFT">manhã (morning)<BR/>tarde (afternoon)<BR/>noite (evening)</TD></TR>
+  </TABLE>>];
+
+  { rank=same; ClassGroup; EnumShift; }
+  { rank=same; Student; Teacher; EnumStatus; }
+  { rank=same; Assessment; EnumScore; }
+  { rank=same; Category; Term; }
+
+  ClassGroup -> Student [label="  pertence  ", taillabel="1", headlabel="0..*", labeldistance=2];
+  Student -> Assessment [label="  recebe  ", taillabel="1", headlabel="0..*", labeldistance=2, arrowtail=diamond, dir=back];
+  Teacher -> Assessment [label="  registra  ", taillabel="1", headlabel="0..*", labeldistance=2];
+  Category -> Assessment [label="  descreve  ", taillabel="1", headlabel="0..*", labeldistance=2, dir=none];
+  Term -> Assessment [label="  agrupa  ", taillabel="1", headlabel="0..*", labeldistance=2];
+
+  edge [style=dashed, arrowhead=vee, color="#888888"];
+  Student -> EnumStatus [label=" usa "];
+  Assessment -> EnumScore [label=" usa "];
+  ClassGroup -> EnumShift [label=" usa "];
+}

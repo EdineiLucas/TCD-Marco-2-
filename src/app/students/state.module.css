@@ -1,0 +1,36 @@
+/* Estilos dos estados de carregamento (loading.tsx) e de erro (error.tsx). */
+
+.message {
+  padding: 1rem;
+  border-radius: 8px;
+  background: #f3f4f6;
+}
+
+.error {
+  background: #fde8e8;
+  color: #9b1c1c;
+}
+
+.heading {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.detail {
+  margin: 0 0 0.5rem;
+}
+
+.button {
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #9b1c1c;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.button:focus-visible {
+  outline: 3px solid #9b1c1c;
+  outline-offset: 2px;
+}

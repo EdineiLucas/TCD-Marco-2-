@@ -1,0 +1,11 @@
+.back {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #1d4ed8;
+  font-size: 0.9rem;
+}
+
+.back:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
