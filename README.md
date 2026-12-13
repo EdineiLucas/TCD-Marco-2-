@@ -3,7 +3,7 @@
 Sistema web para **avaliação atitudinal** dos estudantes do Ensino Básico.
 
 
-🔗 **URL pública:** `COLE-AQUI-A-URL-DA-VERCEL` _(ex.: `https://avaliacao-atitudinal.vercel.app`)_
+🔗 **URL pública:** https://tcd-marco-2.vercel.app/students#conteudo
 
 ---
 
