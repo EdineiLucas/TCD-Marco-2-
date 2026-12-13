@@ -1,9 +1,13 @@
 /**
  * src/lib/data/students.ts
  *
- * Estudantes FICTÍCIOS para a camada mock. Nenhum dado pertence a pessoa real (LGPD).
+ * Estudantes FICTÍCIOS do marco anterior (camada mock). Nenhum dado pertence a pessoa real (LGPD).
  * O array é `readonly`: mutações no domínio serão feitas por Server Actions,
  * nunca por manipulação direta deste array.
+ *
+ * Desde o Capítulo 9 a aplicação lê do Supabase e `src/lib/data/index.ts` não importa mais este
+ * arquivo. Ele permanece como referência dos dados de demonstração: `supabase/seeds/demo.sql`
+ * espelha estes registros valor a valor.
  */
 import type { Student, UUID } from "@/types/domain";
 

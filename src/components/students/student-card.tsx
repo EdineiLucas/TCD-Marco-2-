@@ -1,20 +1,21 @@
-"use client";
-
 import { STATUS_LABEL } from "@/lib/students/format";
 import type { Student } from "@/types/domain";
 import styles from "./student-card.module.css";
 
+/**
+ * Componente de apresentação puro: não tem estado, efeitos nem eventos, então é um
+ * Server Component (sem "use client") e só envia HTML ao navegador. Quando uma tela
+ * precisar de interação, a interação deve ficar em um componente cliente à parte.
+ */
 export type StudentCardProps = {
   student: Student;
   /** Nome da turma, se a página quiser exibi-lo (o card não busca dados). */
   classGroupName?: string;
   /** Média atitudinal já calculada pela página (1 a 5). */
   averageScore?: number;
-  /** Ação de seleção vinda do pai; sem ela, o card não tem botão. */
-  onSelect?: (studentId: Student["id"]) => void;
 };
 
-export function StudentCard({ student, classGroupName, averageScore, onSelect }: StudentCardProps) {
+export function StudentCard({ student, classGroupName, averageScore }: StudentCardProps) {
   const statusLabel = STATUS_LABEL[student.status];
 
   return (
@@ -55,17 +56,6 @@ export function StudentCard({ student, classGroupName, averageScore, onSelect }:
           </div>
         )}
       </dl>
-
-      {onSelect && (
-        <button
-          type="button"
-          className={styles.button}
-          onClick={() => onSelect(student.id)}
-          aria-label={`Ver avaliações de ${student.name}`}
-        >
-          Ver avaliações
-        </button>
-      )}
     </article>
   );
 }
