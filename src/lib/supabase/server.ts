@@ -1,9 +1,6 @@
 /**
  * src/lib/supabase/server.ts
  *
- * Cliente Supabase para uso no SERVIDOR (Server Components, Server Actions, Route Handlers).
- * Lê e escreve os cookies de sessão via `next/headers`.
- *
  * `import "server-only"` faz o build falhar se algum Client Component importar este módulo,
  * em vez de deixar o erro aparecer só em tempo de execução.
  */

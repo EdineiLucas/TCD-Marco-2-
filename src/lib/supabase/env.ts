@@ -17,7 +17,7 @@ export type SupabaseEnv = {
 
 export function getSupabaseEnv(): SupabaseEnv {
   // O Next só substitui `process.env.NEXT_PUBLIC_*` quando o nome é escrito por extenso.
-  // Por isso cada variável é lida diretamente, nunca por `process.env[nome]`.
+  // Por isso cada variável é lida diretamente`.
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 

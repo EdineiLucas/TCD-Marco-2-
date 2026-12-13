@@ -1,12 +1,104 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+/*
+ * Design tokens.
+ * 1) As custom properties de cada tema ficam em :root / [data-theme="dark"].
+ * 2) `@theme inline` as expõe como utilitários do Tailwind (bg-fundo, text-texto, ...).
+ * Nenhum componente usa cor literal: trocar o tema é só trocar o valor das variáveis.
+ */
+@theme inline {
+  /* Cores semânticas (mudam com o tema). */
+  --color-fundo: var(--fundo);
+  --color-superficie: var(--superficie);
+  --color-borda: var(--borda);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-primario: var(--primario);
+  --color-primario-hover: var(--primario-hover);
+  --color-primario-contraste: var(--primario-contraste);
+  --color-primario-suave: var(--primario-suave);
+  --color-primario-suave-texto: var(--primario-suave-texto);
+  --color-perigo: var(--perigo);
+  --color-perigo-hover: var(--perigo-hover);
+  --color-perigo-contraste: var(--perigo-contraste);
+  --color-erro-fundo: var(--erro-fundo);
+  --color-erro-borda: var(--erro-borda);
+  --color-erro-texto: var(--erro-texto);
+  --color-anel: var(--anel);
+  --color-status-ativo: var(--status-ativo);
+  --color-status-inativo: var(--status-inativo);
+  --color-status-transferido: var(--status-transferido);
+
+  /* Tipografia. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  /* Raio de borda. */
+  --radius-padrao: 0.5rem;
+  --radius-card: 0.75rem;
+
+  /* Espaçamento e largura de página. */
+  --spacing-gutter: 1.25rem;
+  --container-pagina: 68.75rem;
 }
 
-body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color: #111827;
-  background: #f8fafc;
+/* Tema claro (padrão, também usado quando o JavaScript está desligado). */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --fundo: #f8fafc;
+  --superficie: #ffffff;
+  --borda: #cbd5e1;
+  --texto: #0f172a;
+  --texto-suave: #475569;
+  --primario: #1d4ed8;
+  --primario-hover: #1e40af;
+  --primario-contraste: #ffffff;
+  --primario-suave: #dbeafe;
+  --primario-suave-texto: #1e3a8a;
+  --perigo: #b91c1c;
+  --perigo-hover: #991b1b;
+  --perigo-contraste: #ffffff;
+  --erro-fundo: #fef2f2;
+  --erro-borda: #fca5a5;
+  --erro-texto: #991b1b;
+  --anel: #1d4ed8;
+  --status-ativo: #15803d;
+  --status-inativo: #64748b;
+  --status-transferido: #b45309;
+}
+
+/* Tema escuro: sobrescreve as mesmas variáveis. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --fundo: #0b1220;
+  --superficie: #1e293b;
+  --borda: #475569;
+  --texto: #f1f5f9;
+  --texto-suave: #a8b5c8;
+  --primario: #60a5fa;
+  --primario-hover: #93c5fd;
+  --primario-contraste: #0b1220;
+  --primario-suave: #1e3a8a;
+  --primario-suave-texto: #dbeafe;
+  --perigo: #f87171;
+  --perigo-hover: #fca5a5;
+  --perigo-contraste: #0b1220;
+  --erro-fundo: #3b1212;
+  --erro-borda: #b91c1c;
+  --erro-texto: #fecaca;
+  --anel: #93c5fd;
+  --status-ativo: #4ade80;
+  --status-inativo: #94a3b8;
+  --status-transferido: #fbbf24;
+}
+
+/* Variante `dark:` para exceções pontuais (a regra geral é usar os tokens). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Foco visível em todos os elementos interativos, nos dois temas. */
+@layer base {
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--anel);
+    outline-offset: 2px;
+  }
 }

@@ -1,11 +1,7 @@
 /**
  * src/lib/data/index.ts
  *
- * Camada de dados de estudantes, agora lendo do Supabase (Capítulo 9).
- *
- * As assinaturas são as mesmas da versão mock (`listStudents(): Promise<Student[]>` e
- * `getStudent(id): Promise<Student | null>`): só o corpo mudou. As páginas continuam sem
- * saber de onde os dados vêm.
+ * Camada de dados de estudante.
  *
  * Este módulo usa o cliente de SERVIDOR, então só pode ser chamado de Server Components,
  * Server Actions e Route Handlers.
@@ -24,7 +20,7 @@ type StudentRow = Database["public"]["Tables"]["students"]["Row"];
 
 /**
  * O PostgREST devolve instantes como "2026-02-02T11:00:00+00:00". O domínio promete
- * ISO 8601 em UTC com "Z" (igual ao mock), então o valor é normalizado aqui.
+ * ISO 8601 em UTC com "Z", então o valor é normalizado aqui.
  */
 function toIsoUtc(value: string): IsoDateTime {
   const date = new Date(value);
@@ -55,7 +51,7 @@ function toStudent(row: StudentRow): Student {
   };
 }
 
-/** Retorna todos os estudantes, em ordem alfabética (desempate pela matrícula). */
+/** Retorna todos os estudantes, em ordem alfabética. */
 export async function listStudents(): Promise<Student[]> {
   const supabase = await createClient();
 

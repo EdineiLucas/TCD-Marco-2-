@@ -2,10 +2,8 @@ import { notFound } from "next/navigation";
 import { getStudent } from "@/lib/data";
 import { formatDateTime, STATUS_LABEL } from "@/lib/students/format";
 import { isUuid } from "@/types/domain";
-import styles from "./page.module.css";
 
 type StudentDetailPageProps = {
-  /** No Next.js 16, `params` é uma Promise e precisa de `await`. */
   params: Promise<{ studentId: string }>;
 };
 
@@ -21,30 +19,30 @@ export default async function StudentDetailPage({ params }: StudentDetailPagePro
 
   return (
     <article>
-      <h1 className={styles.title}>{student.name}</h1>
+      <h1 className="mb-6 text-2xl font-bold md:text-3xl">{student.name}</h1>
 
-      <dl className={styles.details}>
+      <dl className="m-0 grid grid-cols-1 gap-4 rounded-card border border-borda bg-superficie p-4 sm:grid-cols-2 md:p-6 lg:grid-cols-3">
         <div>
-          <dt>Matrícula</dt>
-          <dd>{student.registration}</dd>
+          <dt className="text-sm text-texto-suave">Matrícula</dt>
+          <dd className="m-0 mt-1 break-words font-medium">{student.registration}</dd>
         </div>
         <div>
-          <dt>Status</dt>
-          <dd>{STATUS_LABEL[student.status]}</dd>
+          <dt className="text-sm text-texto-suave">Status</dt>
+          <dd className="m-0 mt-1 break-words font-medium">{STATUS_LABEL[student.status]}</dd>
         </div>
         <div>
-          <dt>Turma (id)</dt>
-          <dd>{student.classGroupId}</dd>
+          <dt className="text-sm text-texto-suave">Turma (id)</dt>
+          <dd className="m-0 mt-1 break-words font-medium">{student.classGroupId}</dd>
         </div>
         <div>
-          <dt>Cadastrado em</dt>
-          <dd>
+          <dt className="text-sm text-texto-suave">Cadastrado em</dt>
+          <dd className="m-0 mt-1 break-words font-medium">
             <time dateTime={student.createdAt}>{formatDateTime(student.createdAt)}</time>
           </dd>
         </div>
         <div>
-          <dt>Atualizado em</dt>
-          <dd>
+          <dt className="text-sm text-texto-suave">Atualizado em</dt>
+          <dd className="m-0 mt-1 break-words font-medium">
             <time dateTime={student.updatedAt}>{formatDateTime(student.updatedAt)}</time>
           </dd>
         </div>

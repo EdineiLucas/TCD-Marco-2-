@@ -5,7 +5,7 @@
  * A sessão é guardada em cookies, o que permite que o servidor a leia.
  *
  * Ainda não é usado por nenhuma tela: a leitura de estudantes acontece no servidor.
- * Ele passa a ser necessário quando houver interação no navegador (autenticação, no Cap. 10).
+ * Ele passa a ser necessário quando houver interação no navegador.
  */
 import { createBrowserClient } from "@supabase/ssr";
 import type { Database } from "@/types/database.types";
